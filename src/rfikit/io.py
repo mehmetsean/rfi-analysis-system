@@ -88,7 +88,7 @@ def read_column_map(path: Path) -> dict[str, str]:
     text = _read_file(path, MAX_TEXT_BYTES)
     try:
         data = json.loads(text)
-    except ValueError:
+    except (ValueError, RecursionError):
         raise InputError(f"{name}: not valid JSON, check the syntax") from None
     if not isinstance(data, dict):
         raise InputError(

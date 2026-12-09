@@ -81,6 +81,26 @@ def test_extract_column_map(tmp_path: Path, capsys: pytest.CaptureFixture[str]) 
     assert "missing column 'rfi_id'" in capsys.readouterr().err
 
 
+def test_deep_json_is_an_input_error(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "rfis.csv"
+    path.write_text("rfi_id,subject,question\n1,x,See ASTM A36\n", encoding="utf-8")
+    mapping = tmp_path / "m.json"
+    mapping.write_text("[" * 100_000 + "]" * 100_000, encoding="utf-8")
+    assert main(["extract", str(path), "--column-map", str(mapping)]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("rfikit: m.json: ")
+    assert err.count("\n") == 1
+
+
+def test_deep_manifest_is_not_synthetic(tmp_path: Path) -> None:
+    folder = tmp_path / "f"
+    folder.mkdir()
+    (folder / "manifest.json").write_text("[" * 100_000 + "]" * 100_000)
+    assert not cli.is_synthetic(folder)
+
+
 def test_extract_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["extract", str(tmp_path / "none.txt")]) == 1
     captured = capsys.readouterr()
