@@ -1,5 +1,7 @@
 # rfikit
 
+[![ci](https://github.com/mehmetsean/rfi-analysis-system/actions/workflows/ci.yml/badge.svg)](https://github.com/mehmetsean/rfi-analysis-system/actions/workflows/ci.yml)
+
 rfikit finds standard citations in engineering RFIs and returns normalized designation keys. RFI here means request for information, not radio-frequency interference.
 
 ![The rfikit demo with a synthetic sample, citations marked and a table of keys](docs/screenshots/demo.png)
