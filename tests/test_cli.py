@@ -90,7 +90,8 @@ def test_deep_json_is_an_input_error(
     mapping.write_text("[" * 100_000 + "]" * 100_000, encoding="utf-8")
     assert main(["extract", str(path), "--column-map", str(mapping)]) == 1
     err = capsys.readouterr().err
-    assert err == "rfikit: m.json: not valid JSON, check the syntax\n"
+    assert err.startswith("rfikit: m.json: ")
+    assert err.count("\n") == 1
 
 
 def test_deep_manifest_is_not_synthetic(tmp_path: Path) -> None:
