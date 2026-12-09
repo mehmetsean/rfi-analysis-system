@@ -15,7 +15,7 @@ def test_read_error_after_open(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     def broken(*args: Any, **kwargs: Any) -> Any:
         raise OSError("read failed")
 
-    monkeypatch.setattr(rio.os, "fdopen", broken)
+    monkeypatch.setattr(os, "fdopen", broken)
     with pytest.raises(InputError) as error:
         read_text(path)
     assert str(error.value) == (
@@ -38,8 +38,8 @@ def test_read_error_closes_the_file(
         closed.append(fd)
         real_close(fd)
 
-    monkeypatch.setattr(rio.os, "fdopen", broken)
-    monkeypatch.setattr(rio.os, "close", close)
+    monkeypatch.setattr(os, "fdopen", broken)
+    monkeypatch.setattr(os, "close", close)
     with pytest.raises(InputError):
         read_text(path)
     assert len(closed) == 1
