@@ -99,7 +99,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
 def read_manifest(folder: Path) -> Json | None:
     try:
         data = json.loads(read_text(folder / "manifest.json"))
-    except (InputError, ValueError):
+    except (InputError, ValueError, RecursionError):
         return None
     return data if isinstance(data, dict) else None
 
