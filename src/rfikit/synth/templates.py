@@ -1,5 +1,6 @@
 import re
 from dataclasses import dataclass
+from functools import cache
 
 SLOT = re.compile(r"\{([a-z])([0-9]?)\}")
 CITE_KINDS = ("c", "w", "y", "e", "n", "l", "b", "o")
@@ -30,7 +31,8 @@ def slot_names(text: str) -> list[str]:
     return [m.group(1) + m.group(2) for m in SLOT.finditer(text)]
 
 
-def split_slots(text: str) -> list[tuple[str, str]]:
+@cache
+def split_slots(text: str) -> tuple[tuple[str, str], ...]:
     parts: list[tuple[str, str]] = []
     last = 0
     for match in SLOT.finditer(text):
@@ -40,4 +42,4 @@ def split_slots(text: str) -> list[tuple[str, str]]:
         last = match.end()
     if last < len(text):
         parts.append(("text", text[last:]))
-    return parts
+    return tuple(parts)
